@@ -1,0 +1,20 @@
+<label for="code">Type the code</label>
+
+
+
+<% if (message) { %>
+    <p style="color:red;">
+        <%= message %>
+
+    </p>
+    <% } %>
+
+
+
+
+        <form action="/membership" method="post">
+            <label for="code">Type the code</label>
+            <input type="number" name="code"" id=" code">
+            <button type="submit">Submit</button>
+
+        </form>
