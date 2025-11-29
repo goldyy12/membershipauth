@@ -5,45 +5,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="styles/global.css">
     <link rel="stylesheet" href="styles/index.css">
+
 </head>
-
-<body>
-    <nav>
-        <h2>Members</h2>
-        <div class="links">
-            <% if (typeof user !=="undefined" && !user) { %>
-                <a href="/login">Login</a>
-                <a href="/sign-up">Sign up</a>
-                <% } %>
-                    <% if (user) { %>
-                        <a href="/message">Add a message</a>
-                        <a href="/logout">Logout</a>
-                        <a href="/membership">Join a membership</a>
-                        <a href="/admin">Admin page</a>
-                        <% } %>
-        </div>
-    </nav>
+<%- include('partials/navbar') %>
 
 
-
-    <div class="main">>
+    <div class="main">
         <% messages.forEach(message=> { %>
             <div class="message">
                 <p>
-                    <%= message.title %>
+                    Title: <%= message.title %>
                 </p>
                 <p>
-                    <%= message.text %>
+                    Message: <%= message.text %>
                 </p>
 
-
-                <% if (typeof user !=="undefined" && user && user.is_member) { %>
+                <% if (user && user.is_member) { %>
                     <p>You are a club member! 🎉</p>
-                    <small>Author: <%= user.first_name %>
-                            <%= user.last_name %>
-                                <%=new Date(user.created_at).toISOString().split("T")[0] %></small>
+                    <small>
+                        <p> By Author: <%= user.first_name %>
+                                <%= user.last_name %>
+                                    <%= new Date(user.created_at).toISOString().split("T")[0] %>
+                        </p>
+                    </small>
                     <% } %>
+
                         <% if (user && user.is_admin) { %>
                             <p>You are admin</p>
                             <form action="/delete" method="post">
@@ -51,15 +39,14 @@
                                 <button type="submit">Delete</button>
                             </form>
                             <% } %>
-
-                                <hr>
-                                <% }) %>
             </div>
+
+            <% }) %>
+
     </div>
 
 
 
-
-</body>
+    </body>
 
 </html>

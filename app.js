@@ -3,6 +3,8 @@ const path = require("node:path");
 const pool = require("./db/pool");
 
 const express = require("express");
+const flash = require("connect-flash");
+
 
 
 
@@ -27,8 +29,15 @@ app.use(session({
     saveUninitialized: false
 }));
 
+
 app.use(passport.initialize());
 app.use(passport.session());
+app.use(flash());
+app.use((req, res, next) => {
+    res.locals.error = req.flash("error");       // passport error messages
+    res.locals.success = req.flash("success");   // custom messages
+    next();
+});
 
 
 
@@ -103,13 +112,13 @@ passport.deserializeUser(async (id, done) => {
 app.get("/logout", (req, res, next) => {
     req.logout(err => {
         if (err) return next(err);
-        res.redirect("/login");
+        res.redirect("/index");
     });
 });
 
 
 app.get("/login", (req, res) => {
-    res.render("login");
+    res.render("login", { user: null });
 })
 app.get("/message", checkAuthenticated, (req, res) => {
     res.render("message", { user: null })
@@ -155,6 +164,7 @@ app.post("/login", checkNotAuthenticated,
     passport.authenticate("local", {
         successRedirect: "/index",
         failureRedirect: "/login",
+        failureFlash: true
     })
 );
 app.get("/membership", checkAuthenticated, (req, res) => {
@@ -162,21 +172,22 @@ app.get("/membership", checkAuthenticated, (req, res) => {
 })
 app.post("/membership", checkAuthenticated, async (req, res) => {
     const code = req.body.code;
-    if (code !== "2004") { res.render("membership", { message: "Wrong Code" }); }
+    if (code !== "2004") { res.render("membership", { error: "Wrong Code" }); }
     await pool.query("UPDATE users SET is_member = true WHERE id = $1", [req.user.id]);
     req.user.is_member = true;
 
 
-    res.redirect("index");
+    res.redirect("/index");
 });
 app.post("/admin", checkAuthenticated, async (req, res) => {
+
     const code = req.body.code;
-    if (code !== "2025") { res.render("admin", { message: "Wrong Code" }); }
+    if (code !== "2025") { res.render("admin", { error: "Wrong Code" }); }
     await pool.query("UPDATE users SET is_admin = true WHERE id = $1", [req.user.id]);
     req.user.is_admin = true;
 
 
-    res.redirect("index");
+    res.redirect("/index");
 });
 app.get("/admin", checkAuthenticated, (req, res) => {
     res.render("admin", { message: null })

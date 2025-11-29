@@ -4,28 +4,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/signup.css">
     <title>Document</title>
 </head>
 
 <body>
-    <% if (error) { %>
-        <p style="color:red;">
-            <%= error %>
-        </p>
-        <% } %>
 
-            <form action="/sign-up" method="post">
+
+
+    <form action="/sign-up" method="post">
+        <% if (error && error.length> 0) { %>
+            <div class="flash-error">
+                <%= error %>
+            </div>
+            <% } %>
                 <label for="firstName">Name:</label>
-                <input type="text" name="firstName" id="firstName" required>
+                <input type="text" name="firstName" id="firstName" placeholder="First Name" required>
                 <label for="lastName">Lastname:</label>
-                <input type="text" name="lastName" id="lastName" required>
+                <input type="text" name="lastName" id="lastName" required placeholder="Last Name">
                 <label for="email">Email:</label>
-                <input type="email" name="email" id="email" required>
+                <input type="email" name="email" id="email" required placeholder="Email">
                 <label for="name">Password:</label>
-                <input type="password" name="password" id="password" required>
+                <input type="password" name="password" id="password" required placeholder="Password">
                 <label for="confirmPassword">Confirm Password</label>
-                <input type="password" name="confirmPassword" id="confirmPassword" required>
-                <button type="submit"></button>
+                <input type="password" name="confirmPassword" id="confirmPassword" required
+                    placeholder="Confirm Password"">
+                <button type=" submit">Sign Up</button>
+                <p class="dont">Already Have An Account? <a class="sign" href="/sign-up"">Login Here.</a></p>
 
 
             </form>

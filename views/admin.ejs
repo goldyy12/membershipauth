@@ -1,20 +1,34 @@
-<label for="code">Type the code</label>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="styles/global.css">
+    <link rel="stylesheet" href="styles/login.css">
+</head>
+
+<body>
 
 
 
-<% if (message) { %>
-    <p style="color:red;">
-        <%= message %>
-
-    </p>
-    <% } %>
 
 
+    <form action="/admin" method="post">
+        <% if (error && error.length> 0) { %>
+            <div class="flash-error">
+                <%= error %>
+            </div>
+            <% } %>
+                <label for="code">Type the code</label>
+                <input type="password" name="code"" id=" code" placeholder="XXXX">
+                <button type="submit">Submit</button>
+                <a href="/index">Back To Home</a>
 
 
-        <form action="/admin" method="post">
-            <label for="code">Type the code</label>
-            <input type="number" name="code"" id=" code">
-            <button type="submit">Submit</button>
+    </form>
 
-        </form>
+</body>
+
+</html>
